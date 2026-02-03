@@ -9,14 +9,13 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
+
 body{
   font-family:'Poppins',sans-serif;
   background:radial-gradient(circle at top,#ffe0f0,#f7d9ff);
-  overflow:hidden;
   color:#5a2a4a;
 }
 
-/* -------- PAGES -------- */
 .page{
   position:absolute;
   width:100%;
@@ -29,10 +28,23 @@ body{
   padding:20px;
   animation:fade 1.2s ease;
 }
+
 .page.active{display:flex;}
 
-h1{font-family:'Great Vibes',cursive;font-size:3.5rem;}
-p{margin-top:15px;font-size:1.15rem;max-width:450px;}
+.page.scrollable{
+  overflow-y:auto;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.5rem,5vw,3.5rem);
+}
+
+p{
+  margin-top:15px;
+  font-size:1.05rem;
+  max-width:700px;
+}
 
 button{
   margin-top:30px;
@@ -46,9 +58,10 @@ button{
   box-shadow:0 0 30px rgba(255,95,162,.7);
   transition:.3s;
 }
-button:hover{transform:scale(1.1);}
 
-/* -------- ROSE PETALS -------- */
+button:hover{transform:scale(1.08);}
+
+/* 🌹 ROSE PETALS */
 .petal{
   position:absolute;
   width:30px;
@@ -56,15 +69,16 @@ button:hover{transform:scale(1.1);}
   background:url("petals/rose.png") no-repeat center/contain;
   animation:fall linear infinite;
 }
+
 @keyframes fall{
   from{top:-10%;transform:rotate(0deg);}
   to{top:110%;transform:rotate(360deg);}
 }
 
-/* -------- SCRAPBOOK -------- */
+/* 📖 SCRAPBOOK */
 .book{
-  width:560px;
-  height:720px;
+  width:min(90vw,550px);
+  height:min(80vh,720px);
   position:relative;
   perspective:3000px;
 }
@@ -76,27 +90,29 @@ button:hover{transform:scale(1.1);}
   background:#fffaf3;
   border-radius:20px;
   transform-origin:left;
-  transition:transform 1.5s ease;
+  transition:transform 1.4s cubic-bezier(.4,0,.2,1);
   box-shadow:0 15px 40px rgba(0,0,0,.35);
   backface-visibility:hidden;
   overflow:hidden;
+  padding:18px;
 }
+
+.page-book:not(.cover){left:2px;}
 
 .cover{
   background:linear-gradient(135deg,#ff7aa2,#ffb3c6);
   color:white;
   display:flex;
-  flex-direction:column;
   justify-content:center;
   align-items:center;
+  flex-direction:column;
 }
 
 .page-book img{
   width:100%;
-  height:80%;
+  height:78%;
   object-fit:cover;
   border-radius:15px;
-  padding:10px;
 }
 
 .caption{
@@ -104,36 +120,38 @@ button:hover{transform:scale(1.1);}
   font-style:italic;
 }
 
-/* -------- GIFTS -------- */
+/* 🎁 GIFTS */
 .gifts{
   width:100%;
-  height:70vh;
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:50px;
-  padding:40px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:30px;
+  padding:20px;
 }
-.page.scrollable{
-  overflow-y:auto;
-}
-
 
 .gift{
   background:linear-gradient(160deg,#ffffff,#ffe3f0);
-  border-radius:35px;
+  border-radius:30px;
   cursor:pointer;
   box-shadow:0 25px 60px rgba(0,0,0,.35);
-  transition:.4s;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
+  padding:25px;
+  transition:.3s;
 }
-.gift:hover{transform:scale(1.12);}
-.gift img{width:85%;margin-bottom:20px;}
-.gift span{font-size:1.4rem}
 
-/* -------- MODAL -------- */
+.gift:hover{transform:scale(1.1);}
+
+.gift img{
+  width:100%;
+  max-height:180px;
+  object-fit:contain;
+}
+
+.gift span{
+  display:block;
+  margin-top:12px;
+}
+
+/* 💌 MODAL */
 .modal{
   position:fixed;
   inset:0;
@@ -142,15 +160,17 @@ button:hover{transform:scale(1.1);}
   justify-content:center;
   align-items:center;
 }
+
 .modal-content{
   background:white;
   padding:30px;
   border-radius:25px;
-  max-width:350px;
+  max-width:380px;
 }
+
 @keyframes fade{
-  from{opacity:0}
-  to{opacity:1}
+  from{opacity:0;transform:scale(.95);}
+  to{opacity:1;}
 }
 </style>
 </head>
@@ -162,65 +182,72 @@ button:hover{transform:scale(1.1);}
 <!-- PASSWORD -->
 <div class="page active">
   <h1>Enter the Secret 💖</h1>
+  <p>This world opens only for you</p>
   <input id="pass" type="password" placeholder="DD.MM.YYYY"
-    style="margin-top:20px;padding:12px;border-radius:12px;border:none;">
+  style="margin-top:20px;padding:12px;border-radius:12px;border:none;">
   <button onclick="check()">Unlock ➝</button>
 </div>
 
 <div class="page">
   <h1>Hey, Special Person 💕</h1>
+  <p>I made this with all my love…</p>
   <button onclick="next()">Next ➝</button>
 </div>
 
 <div class="page">
   <h1>Happy Birthday My Love 🎉❤️</h1>
+  <p>You are the most beautiful part of my life</p>
   <button onclick="next()">Next ➝</button>
 </div>
 
-<!-- SCRAPBOOK PAGE (FIXED) -->
+<!-- 📖 SCRAPBOOK PAGE -->
 <div class="page">
-  <h1>Our Scrapbook 💖</h1>
-  <div class="book" id="book"></div>
-  <button onclick="next()">Next ➝</button>
+  <div class="book" id="book">
+    <div class="page-book cover">
+      <h1>Our Memories 💖</h1>
+      <p>Swipe or tap</p>
+    </div>
+  </div>
 </div>
 
+<!-- 🎁 GIFTS -->
 <div class="page scrollable">
-  <h1>Your Mystery Gifts 🎁</h1>
-  <div class="gifts" >
-    <div class="gift" onclick="openModal(letter)"><img src="gifts/letter.png"><span>Love Letter</span></div>
-    <div class="gift" onclick="openModal(flowers)"><img src="gifts/flowers.png"><span>Flowers</span></div>
-    <div class="gift" onclick="openModal(teddy)"><img src="gifts/teddy.png"><span>Teddy</span></div>
-    <div class="gift" onclick="openModal(secret)"><img src="gifts/gifts.png"><span>Secret</span></div>
+  <h1>Your Mystery Gifts 🎁✨</h1>
+  <div class="gifts">
+    <div class="gift" onclick="openModal(letter)">
+      <img src="gifts/letter.png">
+      <span>Love Letter 💌</span>
+    </div>
+    <div class="gift" onclick="openModal(flowers)">
+      <img src="gifts/flowers.png">
+      <span>Flowers 🌹</span>
+    </div>
+    <div class="gift" onclick="openModal(teddy)">
+      <img src="gifts/teddy.png">
+      <span>Cute Surprise 🧸</span>
+    </div>
+    <div class="gift" onclick="openModal(secret)">
+      <img src="gifts/gifts.png">
+      <span>One Secret 💖</span>
+    </div>
   </div>
   <button onclick="next()">Next ➝</button>
 </div>
-<!-- 💖 FINAL LOVE PAGE -->
+
+<!-- FINAL -->
 <div class="page scrollable">
   <h1>For You, Sejuu ❤️</h1>
-  <p style="max-width:700px;font-size:1.1rem;line-height:1.8;">
-    Sejuu, from the moment you walked into my life, everything changed in the most beautiful way.
-    You became my calm in chaos, my smile on hard days, and my favorite thought in every quiet moment.
-    Loving you feels natural, effortless, and deeply comforting — like my heart always knew it
-    was meant to find yours.
-
+  <p>
+    Sejuu, from the moment you came into my life, everything began to feel warmer and more meaningful.
+    You are my comfort, my smile, and my favorite thought. Loving you is effortless, and every day
+    with you feels like something I want to protect forever.
     <br><br>
-    Every memory with you is something I hold close, whether it’s laughter, silence, or even the
-    little moments we don’t talk about. You make ordinary days feel special just by being you.
-    Your kindness, your smile, and the way you care mean more to me than I could ever explain.
-
-    <br><br>
-    Sejuu, I want you to know that no matter where life takes us, my feelings for you will remain
-    steady and true. I’ll always choose you, support you, and love you in every version of us.
-    You are not just a part of my life — you are my heart, my happiness, and my forever.
+    No matter where life takes us, I promise to choose you again and again. You are my heart,
+    my happiness, and my forever.
   </p>
 </div>
 
-
-<div class="page">
-  <h1>Forever ❤️</h1>
-  <p>I will always choose you.</p>
-</div>
-
+<!-- MODAL -->
 <div class="modal" id="modal">
   <div class="modal-content">
     <p id="modalText"></p>
@@ -231,15 +258,17 @@ button:hover{transform:scale(1.1);}
 <script>
 let pages=document.querySelectorAll(".page");
 let index=0;
+
 function next(){
   pages[index].classList.remove("active");
   index++;
   pages[index].classList.add("active");
   music.play();
 }
+
 function check(){
   if(pass.value==="04.02.2006") next();
-  else alert("Wrong secret 😭");
+  else alert("Only my love knows the secret 💔");
 }
 
 /* petals */
@@ -250,67 +279,67 @@ setInterval(()=>{
   p.style.animationDuration=(6+Math.random()*5)+"s";
   document.body.appendChild(p);
   setTimeout(()=>p.remove(),11000);
-},300);
+},350);
 
-/* SCRAPBOOK FIX */
+/* 📖 SCRAPBOOK LOGIC */
 const book=document.getElementById("book");
 const totalPhotos=12;
-let z=totalPhotos+1;
+const captions=[
+  "My favorite smile ❤️",
+  "A moment I’ll never forget",
+  "You make everything beautiful"
+];
 
-// COVER
-const cover=document.createElement("div");
-cover.className="page-book cover";
-cover.style.zIndex=z--;
-cover.innerHTML="<h1>Our Memories 💖</h1><p>Click to open</p>";
-book.appendChild(cover);
-
-// PHOTOS
 for(let i=0;i<totalPhotos;i++){
-  let page=document.createElement("div");
-  page.className="page-book";
-  page.style.zIndex=z--;
-  page.innerHTML=`<img src="photos/input_file_${i}.png"><div class="caption">Forever Us ❤️</div>`;
-  book.appendChild(page);
+  const pg=document.createElement("div");
+  pg.className="page-book";
+  pg.style.zIndex=totalPhotos-i;
+  pg.innerHTML=`
+    <img src="photos/input_file_${i}.png">
+    <div class="caption">${captions[i%captions.length]}</div>
+  `;
+  book.appendChild(pg);
 }
 
-book.addEventListener("click", turnPage);
-/* 📖 SCRAPBOOK SWIPE SUPPORT */
-
-let startX = 0;
-let endX = 0;
+const pagesBook=document.querySelectorAll(".page-book");
+let currentPage=0;
 
 function turnPage(){
-  if(currentPage < pagesBook.length){
-    pagesBook[currentPage].style.transform = "rotateY(-180deg)";
-    pagesBook[currentPage].style.boxShadow =
-      "0 15px 40px rgba(0,0,0,.2)";
+  if(currentPage<pagesBook.length){
+    pagesBook[currentPage].style.transform="rotateY(-180deg)";
     currentPage++;
   }
 }
 
-book.addEventListener("touchstart", (e) => {
-  startX = e.touches[0].clientX;
-});
+book.addEventListener("click",turnPage);
 
-book.addEventListener("touchend", (e) => {
-  endX = e.changedTouches[0].clientX;
-  if(startX - endX > 50){
-    turnPage();
-  }
-});
+/* 📱 SWIPE SUPPORT */
+let startX=0;
+book.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+},{passive:false});
 
+book.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) turnPage();
+},{passive:false});
 
 /* gifts text */
-const letter="Every word is for you ❤️";
-const flowers="Flowers full of love 🌸";
-const teddy="A warm hug 🧸";
-const secret="My future is you 💖";
+const letter="Every word I write for you comes from my heart.";
+const flowers="These flowers carry my love and care.";
+const teddy="A hug whenever you need it.";
+const secret="Every future I imagine has you in it.";
 
-function openModal(t){modal.style.display="flex";modalText.innerText=t;}
+function openModal(text){
+  modal.style.display="flex";
+  modalText.innerText=text;
+}
 function closeModal(){modal.style.display="none";}
 </script>
 
 </body>
 </html>
+
+
 
 
